@@ -120,7 +120,8 @@ integrate/fast         	    546	06.230487	(00.011411 +- 00.000862)	[00.004863,00
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2019/repos/hlx1996__FIESTA
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/hlx1996__FIESTA.git
+cd hlx1996__FIESTA
 docker build --progress=plain -t osrr/hlx1996__fiesta:demo .
 docker run --rm --name osrr_fiesta -e ROS_MASTER_PORT=11471 \
   -v /data/ecervera/replication_scratch/ethz-asl__voxblox/data:/data:ro \
