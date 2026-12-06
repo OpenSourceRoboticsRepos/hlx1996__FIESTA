@@ -4,23 +4,23 @@ year: 2019
 repo: hlx1996__FIESTA
 url: https://github.com/hlx1996/FIESTA
 commit: d01ce1b
-paper: FIESTA: Fast Incremental Euclidean Distance Fields for Online Motion Planning of Aerial Robots
+paper: "FIESTA: Fast Incremental Euclidean Distance Fields for Online Motion Planning of Aerial Robots"
 languages: C++
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/entrypoint.sh, docker/fiesta_eval.cpp, docker/CMakeLists.eval.txt, docker/cow_and_lady_headless.launch, docker/unindex_bag.py, docker/voxblox_compare/ (Dockerfile.voxblox, run_voxblox_compare.sh, voxblox_esdf.launch, voxblox_esdf_eval/)
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded first 1.5 GB (HTTP range) of the 4.8 GB Cow-and-Lady data.bag (41.4 s, 906 clouds), re-indexed + decompressed (8.9 GB); reused the voxblox replication cache
 demo: FIESTA node (upstream cow_and_lady.launch parameters, no rviz) on 41 s of Cow-and-Lady at 1x, ESDF every 0.1 s, then per-frame/per-update timings and ESDF error vs brute-force exact EDT; same run with Voxblox esdf_server for comparison
 run_command: docker build --progress=plain -t osrr/hlx1996__fiesta:demo . && docker run --rm --name osrr_fiesta -e ROS_MASTER_PORT=11471 -v <cache>:/data -v <out>:/out osrr/hlx1996__fiesta:demo
 result: success
-result_detail: Cow-and-Lady 41 s at 1x (CPU, host load ~5): 903/906 clouds raycast (17.2 ms/frame), 406 ESDF updates at 9.5 ms mean (max 42 ms) vs Voxblox 65.7 ms mean (374 updates, same 0.1 s rate); ESDF error vs exact EDT: FIESTA RMS 8.0 mm (99.25% voxels exact, max 0.37 m) vs Voxblox RMS 71.9 mm (4.3% exact)
+result_detail: "Cow-and-Lady 41 s at 1x (CPU, host load ~5): 903/906 clouds raycast (17.2 ms/frame), 406 ESDF updates at 9.5 ms mean (max 42 ms) vs Voxblox 65.7 ms mean (374 updates, same 0.1 s rate); ESDF error vs exact EDT: FIESTA RMS 8.0 mm (99.25% voxels exact, max 0.37 m) vs Voxblox RMS 71.9 mm (4.3% exact)"
 fixes: none in upstream code (builds as-is with gcc 9 / PCL 1.10 / OpenCV 4.2 on Noetic); headless launch without rviz; evaluation node (test_fiesta + final ESDF update + timing summary + brute-force EDT check) added via an image-only CMakeLists append; Cow-and-Lady bag moved to ETH Research Collection (partial download, reindex, decompress as in the voxblox replication)
 image_size: 3.95 GB (+ 4.14 GB voxblox comparison image)
 build_minutes: 5
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
