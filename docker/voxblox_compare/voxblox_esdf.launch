@@ -1,0 +1,29 @@
+<launch>
+  <!-- Headless variant of voxblox_ros/launch/cow_and_lady_dataset.launch using esdf_server
+       (TSDF + incremental ESDF), bag played by run_demo.sh.
+       Wall-clock time (no use_sim_time): the node only uses message stamps for pose lookup,
+       and the ESDF / timing timers then fire in real time. -->
+  <arg name="voxel_size" default="0.05"/>
+  <arg name="update_esdf_every_n_sec" default="0.1"/>
+  <arg name="mesh_file" default="/data/out/cow_and_lady_mesh.ply"/>
+  <node name="voxblox_node" pkg="voxblox_ros" type="esdf_server" output="screen" args="-alsologtostderr" clear_params="true" required="true">
+    <remap from="pointcloud" to="/camera/depth_registered/points"/>
+    <remap from="transform" to="/kinect/vrpn_client/estimated_transform" />
+    <param name="tsdf_voxel_size" value="$(arg voxel_size)" />
+    <param name="tsdf_voxels_per_side" value="16" />
+    <param name="voxel_carving_enabled" value="true" />
+    <param name="color_mode" value="color" />
+    <param name="use_tf_transforms" value="false" />
+    <param name="update_mesh_every_n_sec" value="0.0" />
+    <param name="update_esdf_every_n_sec" value="$(arg update_esdf_every_n_sec)" />
+    <param name="min_time_between_msgs_sec" value="0.0" />
+    <param name="method" value="fast" />
+    <param name="use_const_weight" value="false" />
+    <param name="allow_clear" value="true" />
+    <param name="verbose" value="true" />
+    <param name="publish_slices" value="false" />
+    <param name="slice_level" value="1.0" />
+    <rosparam file="$(find voxblox_ros)/cfg/cow_and_lady.yaml"/>
+    <param name="mesh_filename" value="$(arg mesh_file)" />
+  </node>
+</launch>

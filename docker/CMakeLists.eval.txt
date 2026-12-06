@@ -1,0 +1,5 @@
+# Appended to the package CMakeLists.txt inside the image only (upstream file untouched in the repo).
+add_executable(fiesta_eval
+        src/parameters.cpp src/timing.cc src/raycast.cpp src/ESDFMap.cpp
+        docker/fiesta_eval.cpp)
+target_link_libraries(fiesta_eval ${catkin_LIBRARIES} ${PCL_LIBRARIES} ${OpenCV_LIBS})
