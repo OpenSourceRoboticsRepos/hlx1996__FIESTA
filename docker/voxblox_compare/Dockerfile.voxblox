@@ -1,0 +1,13 @@
+# Voxblox side of the FIESTA-vs-Voxblox comparison (replication helper).
+# Layered on the voxblox replication image (build it first from
+# /data/ecervera/OSRR/IROS/2017/repos/ethz-asl__voxblox: docker build -t osrr/ethz-asl__voxblox:demo .).
+#   docker build --progress=plain -t osrr/hlx1996__fiesta:voxblox -f docker/voxblox_compare/Dockerfile.voxblox docker/voxblox_compare
+#   docker run --rm --name osrr_fiesta_vbx -e ROS_MASTER_PORT=11472 -v /path/to/cache:/data:ro -v /path/to/out:/out \
+#       osrr/hlx1996__fiesta:voxblox
+#   (env: UPDATE_ESDF_SEC=0.1 (FIESTA demo default), PLAY_SECONDS=0, PLAY_RATE=1.0)
+FROM osrr/ethz-asl__voxblox:demo
+COPY voxblox_esdf_eval /catkin_ws/src/voxblox_esdf_eval
+RUN source /catkin_ws/devel/setup.bash && catkin build --no-status -j2 voxblox_esdf_eval 2>&1 | tail -n 20
+COPY voxblox_esdf.launch run_voxblox_compare.sh /compare/
+RUN chmod +x /compare/*.sh
+CMD ["/compare/run_voxblox_compare.sh"]
